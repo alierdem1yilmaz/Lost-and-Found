@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Badge } from "@/components/Badge";
+import { PaperAirplaneIcon, claimStatusIcon } from "@/components/icons";
 import { claimStatusBadge, type ClaimStatus } from "@/lib/constants";
 import { submitClaim } from "@/app/items/[id]/actions";
 
@@ -25,9 +26,11 @@ export function ClaimSection({ itemId, isLoggedIn, isOwner, eligible, existingCl
   if (existingClaim) {
     const badge = claimStatusBadge(existingClaim.status);
     return (
-      <div className="flex items-center gap-2 rounded-md border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700">
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-gray-200 bg-gray-50 p-3.5 text-sm text-gray-700">
         <span>You already sent a claim for this item.</span>
-        <Badge tone={badge.tone}>{badge.label}</Badge>
+        <Badge tone={badge.tone} icon={claimStatusIcon(existingClaim.status)}>
+          {badge.label}
+        </Badge>
       </div>
     );
   }
@@ -39,8 +42,9 @@ export function ClaimSection({ itemId, isLoggedIn, isOwner, eligible, existingCl
     return (
       <button
         onClick={() => router.push(`/login?redirect=/items/${itemId}`)}
-        className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700"
       >
+        <PaperAirplaneIcon className="h-4 w-4" />
         Send Claim
       </button>
     );
@@ -48,7 +52,8 @@ export function ClaimSection({ itemId, isLoggedIn, isOwner, eligible, existingCl
 
   if (success) {
     return (
-      <div className="rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700">
+      <div className="flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 p-3.5 text-sm text-green-700">
+        {claimStatusIcon("accepted", "h-4 w-4 shrink-0")}
         Claim sent. Track its status on the Sent Claims page.
       </div>
     );
@@ -58,8 +63,9 @@ export function ClaimSection({ itemId, isLoggedIn, isOwner, eligible, existingCl
     return (
       <button
         onClick={() => setShowForm(true)}
-        className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700"
       >
+        <PaperAirplaneIcon className="h-4 w-4" />
         Send Claim
       </button>
     );
@@ -92,21 +98,22 @@ export function ClaimSection({ itemId, isLoggedIn, isOwner, eligible, existingCl
         minLength={10}
         rows={4}
         placeholder="e.g. The wallet contains a blue student ID and two bank cards."
-        className="rounded-md border border-gray-300 px-3 py-2 text-sm"
+        className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-blue-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
       />
       {error && <p className="text-sm text-red-600">{error}</p>}
-      <div className="flex gap-2">
+      <div className="flex gap-2 pt-1">
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-50"
         >
+          <PaperAirplaneIcon className="h-4 w-4" />
           {isPending ? "Sending..." : "Send Claim"}
         </button>
         <button
           type="button"
           onClick={() => setShowForm(false)}
-          className="rounded-md border border-gray-300 px-4 py-2 text-sm text-gray-700"
+          className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-700 transition-colors hover:bg-gray-50"
         >
           Cancel
         </button>

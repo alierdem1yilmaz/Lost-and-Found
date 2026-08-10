@@ -44,7 +44,7 @@ export const BROWSE_VISIBLE_STATUSES: ItemStatus[] = ["open", "claimed"];
 export function itemTypeBadge(type: ItemType): { label: string; tone: BadgeTone } {
   return type === "lost"
     ? { label: "Lost", tone: "danger" }
-    : { label: "Found", tone: "info" };
+    : { label: "Found", tone: "success" };
 }
 
 export function itemStatusBadge(status: ItemStatus): { label: string; tone: BadgeTone } {

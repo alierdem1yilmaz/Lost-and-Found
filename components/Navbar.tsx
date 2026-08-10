@@ -1,11 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { MapPinIcon } from "@/components/icons";
+
+function NavLink({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className={`rounded-md px-2 py-1 transition-colors ${
+        active ? "font-medium text-gray-900" : "text-gray-500 hover:text-gray-900"
+      }`}
+    >
+      {children}
+    </Link>
+  );
+}
 
 export function Navbar({ userEmail }: { userEmail: string | null }) {
   const router = useRouter();
+  const pathname = usePathname();
 
   async function handleLogout() {
     const supabase = createClient();
@@ -15,28 +30,31 @@ export function Navbar({ userEmail }: { userEmail: string | null }) {
   }
 
   return (
-    <header className="border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/browse" className="font-semibold text-gray-900">
-          Campus Lost &amp; Found
+    <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <Link href="/browse" className="flex items-center gap-2 font-semibold text-gray-900">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
+            <MapPinIcon className="h-[18px] w-[18px]" strokeWidth={2} />
+          </span>
+          <span className="hidden sm:inline">Campus Lost &amp; Found</span>
         </Link>
 
-        <nav className="flex items-center gap-4 text-sm">
-          <Link href="/browse" className="text-gray-600 hover:text-gray-900">
+        <nav className="flex items-center gap-5 text-sm">
+          <NavLink href="/browse" active={pathname === "/browse"}>
             Browse
-          </Link>
+          </NavLink>
           {userEmail && (
-            <Link href="/sent-claims" className="text-gray-600 hover:text-gray-900">
+            <NavLink href="/sent-claims" active={pathname === "/sent-claims"}>
               Sent Claims
-            </Link>
+            </NavLink>
           )}
 
           {userEmail ? (
             <div className="flex items-center gap-3">
-              <span className="hidden text-gray-500 sm:inline">{userEmail}</span>
+              <span className="hidden text-gray-400 sm:inline">{userEmail}</span>
               <button
                 onClick={handleLogout}
-                className="rounded-md border border-gray-300 px-3 py-1.5 text-gray-700 hover:bg-gray-50"
+                className="rounded-md border border-gray-300 px-3 py-1.5 text-gray-700 transition-colors hover:bg-gray-50"
               >
                 Log out
               </button>
@@ -44,7 +62,7 @@ export function Navbar({ userEmail }: { userEmail: string | null }) {
           ) : (
             <Link
               href="/login"
-              className="rounded-md bg-gray-900 px-3 py-1.5 text-white hover:bg-gray-800"
+              className="rounded-md bg-blue-600 px-3.5 py-1.5 font-medium text-white shadow-sm transition-colors hover:bg-blue-700"
             >
               Log in
             </Link>

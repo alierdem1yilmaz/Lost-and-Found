@@ -11,14 +11,17 @@ export function AuthForm({ redirectTo }: { redirectTo: string }) {
     {}
   );
 
+  const inputClass =
+    "rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-blue-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100";
+
   return (
-    <div className="mx-auto w-full max-w-sm rounded-lg border border-gray-200 bg-white p-6">
-      <div className="mb-4 flex rounded-md border border-gray-200 p-1 text-sm">
+    <div className="mx-auto w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-7">
+      <div className="mb-5 flex rounded-lg bg-gray-100 p-1 text-sm">
         <button
           type="button"
           onClick={() => setMode("signin")}
-          className={`flex-1 rounded px-3 py-1.5 ${
-            mode === "signin" ? "bg-gray-900 text-white" : "text-gray-600"
+          className={`flex-1 rounded-md px-3 py-1.5 font-medium transition-colors ${
+            mode === "signin" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
           }`}
         >
           Log in
@@ -26,8 +29,8 @@ export function AuthForm({ redirectTo }: { redirectTo: string }) {
         <button
           type="button"
           onClick={() => setMode("signup")}
-          className={`flex-1 rounded px-3 py-1.5 ${
-            mode === "signup" ? "bg-gray-900 text-white" : "text-gray-600"
+          className={`flex-1 rounded-md px-3 py-1.5 font-medium transition-colors ${
+            mode === "signup" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
           }`}
         >
           Sign up
@@ -38,22 +41,10 @@ export function AuthForm({ redirectTo }: { redirectTo: string }) {
         <input type="hidden" name="redirectTo" value={redirectTo} />
 
         {mode === "signup" && (
-          <input
-            type="text"
-            name="name"
-            placeholder="Full name"
-            required
-            className="rounded-md border border-gray-300 px-3 py-2 text-sm"
-          />
+          <input type="text" name="name" placeholder="Full name" required className={inputClass} />
         )}
 
-        <input
-          type="email"
-          name="email"
-          placeholder="school email"
-          required
-          className="rounded-md border border-gray-300 px-3 py-2 text-sm"
-        />
+        <input type="email" name="email" placeholder="School email" required className={inputClass} />
 
         <input
           type="password"
@@ -61,7 +52,7 @@ export function AuthForm({ redirectTo }: { redirectTo: string }) {
           placeholder="Password"
           required
           minLength={6}
-          className="rounded-md border border-gray-300 px-3 py-2 text-sm"
+          className={inputClass}
         />
 
         {state.error && <p className="text-sm text-red-600">{state.error}</p>}
@@ -69,7 +60,7 @@ export function AuthForm({ redirectTo }: { redirectTo: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="mt-1 rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+          className="mt-1 rounded-lg bg-blue-600 px-3.5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-50"
         >
           {pending ? "Please wait..." : mode === "signin" ? "Log in" : "Create account"}
         </button>

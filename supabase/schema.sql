@@ -107,9 +107,19 @@ for each row execute function public.set_updated_at();
 -- friendly, catchable error messages instead of a generic RLS denial.
 -- `for share` locks the item row so a concurrent "accept claim" (which sets
 -- items.status = 'claimed') can't race a concurrent claim insert.
+--
+-- security definer is required here: a `for update`/`for share` locking
+-- clause on a SELECT is only satisfied for rows that also pass an applicable
+-- UPDATE policy's USING clause (not just the SELECT policy), even though the
+-- plain items_select_public SELECT policy is `using (true)`. Without
+-- security definer, any claimant who isn't the item's owner fails
+-- items_update_own and the locked SELECT returns no row, incorrectly
+-- raising item_not_found for every real (non-owner) claim attempt.
 create or replace function public.validate_claim()
 returns trigger
 language plpgsql
+security definer
+set search_path = public
 as $$
 declare
   v_item public.items%rowtype;
