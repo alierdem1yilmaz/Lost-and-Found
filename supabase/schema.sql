@@ -196,6 +196,22 @@ create policy profiles_select_own
 on public.profiles for select
 using (auth.uid() = id);
 
+-- Insert/update on your own row is still needed even though
+-- handle_new_user() (SECURITY DEFINER, below) creates the row at signup:
+-- /profile-setup's saveProfileName() upserts the name from the user's own
+-- session, which is a normal (non-definer) write and is denied by default
+-- once RLS is enabled unless a matching policy exists.
+drop policy if exists profiles_insert_own on public.profiles;
+create policy profiles_insert_own
+on public.profiles for insert
+with check (auth.uid() = id);
+
+drop policy if exists profiles_update_own on public.profiles;
+create policy profiles_update_own
+on public.profiles for update
+using (auth.uid() = id)
+with check (auth.uid() = id);
+
 -- items: public read (Browse/Item Detail must work for anonymous visitors).
 drop policy if exists items_select_public on public.items;
 create policy items_select_public
@@ -318,7 +334,7 @@ grant execute on function public.get_claimant_info(uuid) to authenticated;
 
 grant select on public.items to anon, authenticated;
 grant insert, update, delete on public.items to authenticated; -- narrowed by RLS to owner rows
-grant select on public.profiles to authenticated;
+grant select, insert, update on public.profiles to authenticated; -- narrowed by RLS to own row
 grant select, insert on public.claims to authenticated;
 grant update on public.claims to authenticated; -- narrowed by RLS to item-owner rows
 
