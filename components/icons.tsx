@@ -16,6 +16,20 @@ function Icon({ children, ...props }: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function BasketIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M8 9V6.5a4 4 0 118 0V9" />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M4.5 9h15l-1.393 9.75A2 2 0 0116.132 20.5H7.868a2 2 0 01-1.975-1.75L4.5 9z"
+      />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9.5 13v4M14.5 13v4" />
+    </Icon>
+  );
+}
+
 export function SearchIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>

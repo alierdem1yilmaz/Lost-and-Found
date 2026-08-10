@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { MapPinIcon } from "@/components/icons";
+import { BasketIcon } from "@/components/icons";
 
 function NavLink({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
   return (
@@ -40,7 +40,7 @@ export function Navbar({
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-semibold text-gray-900">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-            <MapPinIcon className="h-[18px] w-[18px]" strokeWidth={2} />
+            <BasketIcon className="h-[18px] w-[18px]" strokeWidth={2} />
           </span>
           <span className="hidden sm:inline">Campus Lost &amp; Found</span>
         </Link>

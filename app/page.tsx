@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { MapPinIcon } from "@/components/icons";
+import { BasketIcon } from "@/components/icons";
 
 export default function Home() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col items-center px-4 py-20 text-center sm:px-6">
       <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white">
-        <MapPinIcon className="h-7 w-7" strokeWidth={2} />
+        <BasketIcon className="h-7 w-7" strokeWidth={2} />
       </span>
       <h1 className="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
         Campus Lost &amp; Found
