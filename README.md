@@ -33,7 +33,7 @@ student 2 in the `student2` branch, on the same Supabase project/database.
    auto-creates a profile row when a user signs up.
 
 4. In Supabase Auth settings, enable **Email / Magic Link** sign-in and add
-   `http://localhost:3000/auth/callback` to the allowed redirect URLs.
+   `http://localhost:2888/auth/callback` to the allowed redirect URLs.
 
 5. Run the dev server:
 
@@ -41,7 +41,7 @@ student 2 in the `student2` branch, on the same Supabase project/database.
    npm run dev
    ```
 
-   Open [http://localhost:3000](http://localhost:3000).
+   Open [http://localhost:2888](http://localhost:2888).
 
 ## Implemented flows (student1)
 
