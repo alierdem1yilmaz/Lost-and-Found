@@ -1,0 +1,39 @@
+-- Optional sample data for local testing of Browse / Search / Filter / Claim.
+--
+-- Student 1's "Report Item" UI doesn't exist yet, so there is currently no
+-- way to create items through the app. Use this script to get a few test
+-- items into the database so the Student 2 flow can be verified manually.
+--
+-- STEPS:
+--   1. Run schema.sql first (once).
+--   2. Sign up 1-2 test accounts through the app's /login page
+--      (e.g. owner@test.com and claimant@test.com).
+--   3. Run the query below to find their profile ids:
+--
+--        select id, email from public.profiles;
+--
+--   4. Copy an id and replace OWNER_PROFILE_ID below, then run this script
+--      in the SQL Editor.
+
+-- insert into public.items
+--   (owner_id, type, title, description, category, location, item_date, status)
+-- values
+--   ('OWNER_PROFILE_ID', 'found', 'Brown Leather Wallet',
+--    'Found near the library entrance. Brown leather wallet with multiple card slots and minor wear on the edges.',
+--    'wallet_money', 'Library Entrance', current_date - 3, 'open'),
+--
+--   ('OWNER_PROFILE_ID', 'found', 'AirPods Pro',
+--    'Found in the student center near the vending machines.',
+--    'electronics', 'Student Center', current_date - 2, 'open'),
+--
+--   ('OWNER_PROFILE_ID', 'lost', 'Silver Keys',
+--    'Lost a set of silver keys with a red keychain somewhere near Parking Lot 9.',
+--    'keys', 'Parking Lot 9', current_date - 1, 'open'),
+--
+--   ('OWNER_PROFILE_ID', 'found', 'Black Backpack',
+--    'Found at the cafeteria, left under a table.',
+--    'bag', 'Cafeteria', current_date - 5, 'claimed'),
+--
+--   ('OWNER_PROFILE_ID', 'found', 'Student ID Card',
+--    'Found near the Science building entrance.',
+--    'id_cards', 'Science Building', current_date - 4, 'returned');
